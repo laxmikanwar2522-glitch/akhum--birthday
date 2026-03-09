@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Akhum's Birthday Surprise ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:'Segoe UI',sans-serif;
+background:black;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+/* stars */
+
+.star{
+position:fixed;
+width:2px;
+height:2px;
+background:white;
+animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+0%,100%{opacity:0.2;}
+50%{opacity:1;}
+}
+
+/* intro */
+
+#intro{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+#intro button{
+padding:18px 40px;
+font-size:18px;
+border:none;
+border-radius:40px;
+background:#ff4f81;
+color:white;
+cursor:pointer;
+}
+
+/* main page */
+
+#main{
+display:none;
+padding:30px;
+max-width:600px;
+margin:auto;
+}
+
+.photo img{
+width:230px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(255,255,255,0.3);
+}
+
+.message{
+margin-top:20px;
+line-height:1.6;
+font-size:18px;
+}
+
+button{
+margin-top:20px;
+padding:12px 26px;
+border:none;
+border-radius:30px;
+background:#ff4f81;
+color:white;
+cursor:pointer;
+}
+
+#love{
+margin-top:20px;
+font-size:22px;
+}
+
+#timer{
+margin-top:25px;
+font-size:20px;
+}
+
+/* hearts */
+
+.heart{
+position:fixed;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Intro -->
+
+<div id="intro">
+
+<h1>Hi Akhum ❤️</h1>
+
+<p>Someone made something special for your birthday...</p>
+
+<button onclick="openGift()">Open your birthday surprise 🎁</button>
+
+</div>
+
+<!-- Main -->
+
+<div id="main">
+
+<h1>Happy Birthday Akhum 🎂</h1>
+
+<div class="photo">
+<img src="photo.jpg">
+</div>
+
+<div class="message">
+
+Akhum,
+
+Even though miles separate us, my heart is always with you.
+
+I feel incredibly lucky to have you in my life.  
+You make my world brighter and happier.
+
+Happy Birthday my love ❤️
+
+— Himmat
+
+</div>
+
+<div id="timer">
+❤️ We've been in love for <br>
+<span id="loveTime"></span>
+</div>
+
+<button onclick="showLove()">Open Love Letter 💌</button>
+
+<div id="love"></div>
+
+<br>
+
+<button onclick="nextReason()">Reasons I Love You 💕</button>
+
+<p id="reason"></p>
+
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* open surprise */
+
+function openGift(){
+document.getElementById("intro").style.display="none";
+document.getElementById("main").style.display="block";
+document.getElementById("music").play();
+}
+
+/* love letter */
+
+function showLove(){
+document.getElementById("love").innerHTML=
+"I love you deeply Akhum ❤️ Thank you for being part of my life.";
+}
+
+/* reasons */
+
+const reasons=[
+"Your beautiful smile",
+"The way you care",
+"Your kindness",
+"How you make my days better",
+"Because you're simply you ❤️"
+];
+
+let index=0;
+
+function nextReason(){
+document.getElementById("reason").innerHTML=reasons[index];
+index=(index+1)%reasons.length;
+}
+
+/* stars */
+
+for(let i=0;i<100;i++){
+const star=document.createElement("div");
+star.classList.add("star");
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+document.body.appendChild(star);
+}
+
+/* hearts */
+
+function hearts(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(hearts,300);
+
+/* love timer */
+
+const startDate = new Date("April 15, 2024 00:00:00").getTime();
+
+function updateTimer(){
+
+const now = new Date().getTime();
+const diff = now - startDate;
+
+const days = Math.floor(diff / (1000*60*60*24));
+const hours = Math.floor((diff % (1000*60*60*24))/(1000*60*60));
+const minutes = Math.floor((diff % (1000*60*60))/(1000*60));
+const seconds = Math.floor((diff % (1000*60))/1000);
+
+document.getElementById("loveTime").innerHTML =
+days+" days "+hours+" hours "+minutes+" minutes "+seconds+" seconds";
+
+}
+
+setInterval(updateTimer,1000);
+
+</script>
+
+</body>
+</html>
